@@ -5,7 +5,8 @@ layout: "archives"
 slug: "archives"
 menu:
     main:
-        weight: 2
-        params: 
+        name: "归档"
+        weight: 6
+        params:
             icon: archives
 ---

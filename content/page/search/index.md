@@ -7,7 +7,8 @@ outputs:
     - json
 menu:
     main:
-        weight: 3
-        params: 
+        name: "搜索"
+        weight: 7
+        params:
             icon: search
 ---

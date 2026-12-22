@@ -1,0 +1,142 @@
+{{ define "body-class" }}template-home{{ end }}
+
+{{ define "main" }}
+    {{- $allPosts := partial "helper/pages.html" . -}}
+    {{- $recentPosts := first 3 $allPosts -}}
+    {{- $techPages := partial "helper/tech-pages.html" . -}}
+
+    {{- $techPage := .Site.GetPage "/page/tech" -}}
+    {{- $techURL := "/tech/" -}}
+    {{- with $techPage }}{{ $techURL = .RelPermalink }}{{ end -}}
+
+    {{- $essayTerm := .Site.GetPage "/categories/随笔" -}}
+    {{- $essayPages := slice -}}
+    {{- $essayURL := "/categories/随笔/" -}}
+    {{- with $essayTerm -}}
+        {{- $essayPages = where .Pages "Type" "in" $.Site.Params.mainSections -}}
+        {{- $essayURL = .RelPermalink -}}
+    {{- end -}}
+
+    {{- $galleryPage := .Site.GetPage "/page/gallery" -}}
+    {{- $galleryURL := "/gallery/" -}}
+    {{- $gallerySeriesCount := 0 -}}
+    {{- $galleryPhotoCount := 0 -}}
+    {{- with $galleryPage -}}
+        {{- $galleryURL = .RelPermalink -}}
+        {{- $series := .Params.series | default slice -}}
+        {{- $gallerySeriesCount = len $series -}}
+        {{- range $series -}}
+            {{- $galleryPhotoCount = add $galleryPhotoCount (len (.photos | default slice)) -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- $quotesPage := .Site.GetPage "/page/quotes" -}}
+    {{- $quotesURL := "/quotes/" -}}
+    {{- $quotesCount := 0 -}}
+    {{- with $quotesPage -}}
+        {{- $quotesURL = .RelPermalink -}}
+        {{- $quotesCount = len (.Params.quotes | default slice) -}}
+    {{- end -}}
+
+    {{- $archivesPage := .Site.GetPage "/page/archives" -}}
+    {{- $archivesURL := "/archives/" -}}
+    {{- with $archivesPage }}{{ $archivesURL = .RelPermalink }}{{ end -}}
+
+    {{- $aboutPage := .Site.GetPage "/page/about" -}}
+    {{- $aboutURL := "/about/" -}}
+    {{- with $aboutPage }}{{ $aboutURL = .RelPermalink }}{{ end -}}
+
+    <div class="home-landing">
+        <section class="home-hero" aria-labelledby="home-hero-title">
+            <div class="home-hero-top">
+                <span class="home-hero-kicker">FENN · PERSONAL BLOG</span>
+                <a class="home-hero-about" href="{{ $aboutURL }}">
+                    <span>关于我</span>
+                    {{ partial "helper/icon" "chevron-right" }}
+                </a>
+            </div>
+            <h1 id="home-hero-title" class="home-hero-title">你好，我是 Fenn</h1>
+            <p class="home-hero-intro">东南大学人工智能在读硕士，主要关注具身智能、多模态大模型与 Agent；这里用来记录技术笔记、日常随笔、走过的光影与偶得语录。</p>
+        </section>
+
+        <section class="home-portals-section" aria-label="核心板块导览">
+            <div class="home-portals-grid">
+                <a class="home-portal-card" href="{{ $techURL }}">
+                    <div class="home-portal-head">
+                        <span class="home-portal-icon" aria-hidden="true">{{ partial "helper/icon" "code" }}</span>
+                        <span class="home-portal-count">{{ len $techPages }} 篇</span>
+                    </div>
+                    <div class="home-portal-body">
+                        <h2 class="home-portal-title">技术与项目</h2>
+                        <p class="home-portal-desc">工程实践、工具搭建与项目复盘</p>
+                    </div>
+                </a>
+
+                <a class="home-portal-card" href="{{ $essayURL }}">
+                    <div class="home-portal-head">
+                        <span class="home-portal-icon" aria-hidden="true">{{ partial "helper/icon" "feather" }}</span>
+                        <span class="home-portal-count">{{ len $essayPages }} 篇</span>
+                    </div>
+                    <div class="home-portal-body">
+                        <h2 class="home-portal-title">随笔与文字</h2>
+                        <p class="home-portal-desc">日常切片、阅读感悟与零碎思考</p>
+                    </div>
+                </a>
+
+                <a class="home-portal-card" href="{{ $galleryURL }}">
+                    <div class="home-portal-head">
+                        <span class="home-portal-icon" aria-hidden="true">{{ partial "helper/icon" "gallery" }}</span>
+                        <span class="home-portal-count">{{ $gallerySeriesCount }} 个系列 · {{ $galleryPhotoCount }} 张</span>
+                    </div>
+                    <div class="home-portal-body">
+                        <h2 class="home-portal-title">摄影相册</h2>
+                        <p class="home-portal-desc">走过的地方、见过的光与记得的片刻</p>
+                    </div>
+                </a>
+
+                <a class="home-portal-card" href="{{ $quotesURL }}">
+                    <div class="home-portal-head">
+                        <span class="home-portal-icon" aria-hidden="true">{{ partial "helper/icon" "quote" }}</span>
+                        <span class="home-portal-count">{{ $quotesCount }} 条</span>
+                    </div>
+                    <div class="home-portal-body">
+                        <h2 class="home-portal-title">语录时间线</h2>
+                        <p class="home-portal-desc">随手记下的句子与某个瞬间的念头</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        {{ if $recentPosts }}
+        <section class="home-recent" aria-labelledby="home-recent-title">
+            <div class="home-section-head">
+                <h2 id="home-recent-title" class="section-title">最近更新</h2>
+                <a class="home-recent-more" href="{{ $archivesURL }}">查看全部归档 →</a>
+            </div>
+            <div class="home-recent-card">
+                {{ range $recentPosts }}
+                    {{- $primaryCat := index (.GetTerms "categories") 0 -}}
+                    <a class="home-recent-item" href="{{ .RelPermalink }}">
+                        <span class="home-recent-main">
+                            {{ with $primaryCat }}
+                                {{- $color := partial "helper/color-from-str" .LinkTitle -}}
+                                {{- $bg := default $color.BackgroundColor .Params.style.background -}}
+                                {{- $fg := default $color.TextColor .Params.style.color -}}
+                                <span class="home-recent-badge" style="background-color: {{ $bg | safeCSS }}; color: {{ $fg | safeCSS }};">{{ .LinkTitle }}</span>
+                            {{ end }}
+                            <span class="home-recent-title">{{ .Title }}</span>
+                        </span>
+                        <time class="home-recent-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+                    </a>
+                {{ end }}
+            </div>
+        </section>
+        {{ end }}
+    </div>
+
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

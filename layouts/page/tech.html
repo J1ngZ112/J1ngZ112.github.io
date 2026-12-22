@@ -1,0 +1,60 @@
+{{ define "body-class" }}template-tech{{ end }}
+
+{{ define "main" }}
+    {{- $techCats := .Params.techCategories | default (slice "教程" "记录" "Hugo" "技术") -}}
+    {{- $techPages := partial "helper/tech-pages.html" . -}}
+
+    <header class="tech-header">
+        <h3 class="section-title">栏目</h3>
+
+        <div class="section-card tech-summary-card">
+            <div class="section-details">
+                <h3 class="section-count">{{ len $techPages }} 篇文章</h3>
+                <h1 class="section-term">{{ .Title }}</h1>
+                {{ with .Description }}
+                    <h2 class="section-description">{{ . }}</h2>
+                {{ end }}
+
+                {{- $subTerms := slice -}}
+                {{- range $techCats -}}
+                    {{- with $.Site.GetPage (printf "/categories/%s" .) -}}
+                        {{- if gt (len .Pages) 0 -}}
+                            {{- $subTerms = $subTerms | append . -}}
+                        {{- end -}}
+                    {{- end -}}
+                {{- end -}}
+                {{ with $subTerms }}
+                    <div class="tech-subcategories" aria-label="包含分类">
+                        {{ range . }}
+                            {{- $color := partial "helper/color-from-str" .LinkTitle -}}
+                            {{- $bg := default $color.BackgroundColor .Params.style.background -}}
+                            {{- $fg := default $color.TextColor .Params.style.color -}}
+                            <a class="tech-subcat-pill" href="{{ .RelPermalink }}" style="background-color: {{ $bg | safeCSS }}; color: {{ $fg | safeCSS }};">
+                                <span>{{ .LinkTitle }}</span>
+                                <small>{{ len .Pages }}</small>
+                            </a>
+                        {{ end }}
+                    </div>
+                {{ end }}
+            </div>
+        </div>
+    </header>
+
+    {{ if $techPages }}
+        <section class="article-list">
+            {{ range $techPages }}
+                {{ partial "article-list/default" . }}
+            {{ end }}
+        </section>
+    {{ else }}
+        <div class="tech-empty">
+            <p>暂无技术文章。</p>
+        </div>
+    {{ end }}
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

@@ -1,9 +1,17 @@
 # Configure main menu and social menu
 [[main]]
+    identifier = "essays"
+    name = "随笔"
+    pageRef = "/categories/随笔"
+    weight = 3
+    [main.params]
+        icon = "feather"
+
+[[main]]
     identifier = "gallery"
-    name = "Gallery"
+    name = "相册"
     url = "/gallery/"
-    weight = 2
+    weight = 4
     [main.params]
         icon = "gallery"
 

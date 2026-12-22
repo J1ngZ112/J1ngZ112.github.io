@@ -5,8 +5,14 @@ layout: "quotes"
 date: "2026-01-21T01:00:00+08:00"
 description: "Let off steam"
 aliases:
-  - /quotes/
+  - /p/quotes/
 comments: false
+menu:
+  main:
+    name: "语录"
+    weight: 5
+    params:
+      icon: "quote"
 quotes:
   # Add new entries at the top so the newest quote appears first.
   - text: "每段路都有他的意义，别频频回望，也别否定当时的坚持"
@@ -18,4 +24,3 @@ quotes:
   - text: "生命给了什么，我就享受什么"
     recordedAt: "2026-01-21T01:01:33+08:00"
 ---
-

@@ -1,0 +1,23 @@
+{{- $techPage := .Site.GetPage "/page/tech" -}}
+{{- $techCats := slice "教程" "记录" "Hugo" "技术" -}}
+{{- with $techPage -}}
+    {{- with .Params.techCategories -}}
+        {{- $techCats = . -}}
+    {{- end -}}
+{{- end -}}
+
+{{- $allPosts := partial "helper/pages.html" .Site.Home -}}
+{{- $techPages := slice -}}
+{{- range $allPosts -}}
+    {{- $matched := false -}}
+    {{- range .Params.categories -}}
+        {{- if in $techCats . -}}
+            {{- $matched = true -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if $matched -}}
+        {{- $techPages = $techPages | append . -}}
+    {{- end -}}
+{{- end -}}
+
+{{- return $techPages -}}

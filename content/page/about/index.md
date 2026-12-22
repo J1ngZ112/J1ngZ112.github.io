@@ -3,7 +3,8 @@ title: "About Me"
 slug: "about"
 menu:
   main:
-    weight: 5
+    name: "关于"
+    weight: 8
     params:
       icon: user
 ---
