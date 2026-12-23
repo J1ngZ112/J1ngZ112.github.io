@@ -173,11 +173,12 @@
     }
 </script>
 
+{{ if and (ne .Layout "gallery") (not (hasPrefix .RelPermalink "/gallery/")) }}
 {{ $particlesJs := resources.Get "background/particles.min.js" }}
 {{ $particlesConfig := resources.Get "background/particlesjs-config.json" }}
 {{ if and $particlesJs $particlesConfig }}
 <div id="particles-js"></div>
-<script src="{{ $particlesJs.RelPermalink }}"></script>
+<script src="{{ $particlesJs.RelPermalink }}" defer></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         if (typeof particlesJS !== 'undefined') {
@@ -198,4 +199,5 @@
         pointer-events: none;
     }
 </style>
+{{ end }}
 {{ end }}
